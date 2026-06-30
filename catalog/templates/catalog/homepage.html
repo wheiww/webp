@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Rare Beauty — Home{% endblock %}
+{% block content %}
+<section class="py-5 text-center" style="background: linear-gradient(135deg, #fff5f7, #fde8ef);">
+    <div class="container py-4">
+        <h1 class="display-4 mb-3">To be Rare is to love every you</h1>
+        <p class="lead mb-4" style="color: #7a4a5a;">Discover premium skincare and makeup crafted for you.</p>
+        <a href="{% url 'catalog:catalog' %}" class="btn btn-primary btn-lg px-5">Shop Now</a>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Shop by Category</h2>
+        <div class="row g-3 justify-content-center">
+            {% for category in categories %}
+            <div class="col-6 col-md-3">
+                <a href="{% url 'catalog:catalog' %}?category={{ category.id }}" class="text-decoration-none">
+                    <div class="card text-center p-3">
+                        <i class="bi bi-stars fs-2" style="color: #c2607a;"></i>
+                        <p class="mt-2 mb-0 fw-bold">{{ category.name }}</p>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background-color: #fff;">
+    <div class="container">
+        <h2 class="text-center mb-4">Featured Products</h2>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-6 col-md-3">
+                <div class="card h-100">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <h6 class="card-title">{{ product.name }}</h6>
+                        <p class="text-muted small">{{ product.category.name }}</p>
+                        <p class="fw-bold" style="color: #c2607a;">${{ product.price }}</p>
+                        <a href="{% url 'catalog:product_detail' slug=product.slug %}" class="btn btn-outline-primary btn-sm w-100">View</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">No products yet. Add some in the admin panel!</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

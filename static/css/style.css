@@ -1,0 +1,85 @@
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #fdf8f5;
+    color: #3d2b1f;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+    background-color: #fff5f7 !important;
+    border-bottom: 1px solid #f0d0da;
+}
+
+.navbar-brand {
+    color: #c2607a !important;
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: #3d2b1f !important;
+}
+
+.nav-link:hover {
+    color: #c2607a !important;
+}
+
+.btn-primary {
+    background-color: #c2607a;
+    border-color: #c2607a;
+}
+
+.btn-primary:hover {
+    background-color: #a84d65;
+    border-color: #a84d65;
+}
+
+.btn-outline-primary {
+    color: #c2607a;
+    border-color: #c2607a;
+}
+
+.btn-outline-primary:hover {
+    background-color: #c2607a;
+    border-color: #c2607a;
+    color: white;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.07);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card-img-top {
+    border-radius: 12px 12px 0 0;
+    height: 220px;
+    object-fit: contain;
+    background-color: #f5ede8;
+}
+
+footer {
+    background-color: #3d2b1f;
+    color: #f0d0da;
+}
+
+.badge-cart {
+    background-color: #c2607a;
+}
+
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 160px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}

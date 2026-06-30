@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Catalog — Rare Beauty{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Catalog</h1>
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">Categories</h6>
+                <a href="{% url 'catalog:catalog' %}" class="d-block mb-2 text-decoration-none {% if not selected_category %}fw-bold{% endif %}" style="color: #c2607a;">All Products</a>
+                {% for category in categories %}
+                <a href="?category={{ category.id }}" class="d-block mb-2 text-decoration-none {% if selected_category == category.id|stringformat:'s' %}fw-bold{% endif %}" style="color: #3d2b1f;">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="row g-4">
+                {% for product in products %}
+                <div class="col-6 col-md-4">
+                    <div class="card h-100">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h6 class="card-title">{{ product.name }}</h6>
+                            <p class="text-muted small">{{ product.category.name }}</p>
+                            <p class="fw-bold" style="color: #c2607a;">${{ product.price }}</p>
+                            <a href="{% url 'catalog:product_detail' slug=product.slug %}" class="btn btn-outline-primary btn-sm w-100">View</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted">No products found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
